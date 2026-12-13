@@ -1,26 +1,42 @@
+/* Activa las utilidades y estilos base de Tailwind CSS 4. */
 @import "tailwindcss";
 
+/* Variables de tema usadas por defecto en modo claro. */
 :root {
+  /* Color de fondo principal de toda la página. */
   --background: #ffffff;
+  /* Color principal usado para textos y elementos de primer plano. */
   --foreground: #171717;
 }
 
+/* Expone las variables CSS al sistema de temas de Tailwind. */
 @theme inline {
+  /* Conecta el fondo de Tailwind con la variable definida arriba. */
   --color-background: var(--background);
+  /* Conecta el color principal de texto con su variable. */
   --color-foreground: var(--foreground);
+  /* Usa la fuente Geist normal configurada en el layout. */
   --font-sans: var(--font-geist-sans);
+  /* Usa la fuente Geist monoespaciada configurada en el layout. */
   --font-mono: var(--font-geist-mono);
 }
 
+/* Cuando el sistema operativo pide modo oscuro, cambia las variables. */
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Fondo casi negro para el tema oscuro. */
     --background: #0a0a0a;
+    /* Texto casi blanco para mantener contraste en modo oscuro. */
     --foreground: #ededed;
   }
 }
 
+/* Estilos generales aplicados al elemento body de todas las páginas. */
 body {
+  /* Pinta el fondo con la variable del tema activo. */
   background: var(--background);
+  /* Pinta el texto con el color del tema activo. */
   color: var(--foreground);
+  /* Usa una pila de fuentes de respaldo si Geist no está disponible. */
   font-family: Arial, Helvetica, sans-serif;
 }

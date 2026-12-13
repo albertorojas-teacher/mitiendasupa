@@ -1,27 +1,44 @@
 {
+  // Agrupa todas las opciones que controlan el compilador de TypeScript.
   "compilerOptions": {
+    // Genera código compatible con la sintaxis ECMAScript 2017.
     "target": "ES2017",
+    // Incluye tipos de navegador y de las versiones modernas de JavaScript.
     "lib": ["dom", "dom.iterable", "esnext"],
+    // Permite importar y comprobar archivos JavaScript dentro del proyecto.
     "allowJs": true,
+    // Omite comprobaciones internas de tipos en bibliotecas externas.
     "skipLibCheck": true,
+    // Activa todas las comprobaciones estrictas recomendadas de TypeScript.
     "strict": true,
+    // Impide que TypeScript genere archivos JavaScript porque Next.js los procesa.
     "noEmit": true,
+    // Facilita la compatibilidad de imports con módulos CommonJS.
     "esModuleInterop": true,
+    // Conserva el formato moderno de módulos para que lo resuelva Next.js.
     "module": "esnext",
+    // Usa el resolvedor moderno preparado para paquetes de navegador.
     "moduleResolution": "bundler",
+    // Permite importar archivos JSON como módulos tipados.
     "resolveJsonModule": true,
+    // Comprueba cada archivo como una unidad independiente.
     "isolatedModules": true,
+    // Conserva el JSX nuevo introducido por React 19.
     "jsx": "react-jsx",
+    // Reutiliza información anterior para acelerar compilaciones posteriores.
     "incremental": true,
+    // Habilita la integración específica de Next.js con TypeScript.
     "plugins": [
       {
         "name": "next"
       }
     ],
+    // Define rutas cortas para importar desde el directorio src.
     "paths": {
       "@/*": ["./src/*"]
     }
   },
+  // Lista los archivos que TypeScript debe incluir en su análisis.
   "include": [
     "next-env.d.ts",
     "**/*.ts",
@@ -30,5 +47,6 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
+  // Excluye dependencias externas descargadas por npm.
   "exclude": ["node_modules"]
 }
